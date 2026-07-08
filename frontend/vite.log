@@ -1,0 +1,30 @@
+
+> vrundavan-frontend@0.0.0 dev
+> vite --host 127.0.0.1
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m793[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m9:59:16 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/LoginPage.jsx, /src/index.css[22m
+[2m10:41:37 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m10:41:41 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m10:41:53 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m10:41:57 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m10:42:01 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layouts/AdminLayout.jsx, /src/index.css[22m
+[2m10:42:07 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/customer/ContactPage.jsx, /src/index.css[22m
+[2m10:42:14 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/customer/ContactPage.jsx, /src/index.css[22m
+[2m10:42:29 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layouts/AdminLayout.jsx, /src/index.css[22m
+[2m10:42:29 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/customer/ContactPage.jsx, /src/index.css[22m
+[2m10:54:29 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m10:54:29 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m10:54:50 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m10:54:55 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m10:55:06 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/BillingPage.jsx, /src/index.css[22m
+[2m10:55:13 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/BillingPage.jsx, /src/index.css[22m
+[2m10:55:22 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/BillingPage.jsx, /src/index.css[22m
+[2m10:56:27 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m11:00:34 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m11:00:34 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/BillingPage.jsx, /src/index.css[22m
+[2m11:01:26 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
+[2m11:01:29 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/admin/OrdersPage.jsx, /src/index.css[22m
