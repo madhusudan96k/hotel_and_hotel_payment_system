@@ -23,4 +23,7 @@ const orderSchema = new mongoose.Schema({
   servedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 }, { timestamps: true });
 
+orderSchema.index({ status: 1, createdAt: -1 });
+orderSchema.index({ tableId: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Order', orderSchema);

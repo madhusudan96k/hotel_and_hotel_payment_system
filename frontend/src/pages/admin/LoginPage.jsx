@@ -22,7 +22,7 @@ export default function LoginPage() {
       toast.success('Welcome back! 🌿');
       navigate('/admin/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
+      setError(err.userMessage || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }

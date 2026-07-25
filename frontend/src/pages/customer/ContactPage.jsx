@@ -24,7 +24,7 @@ export default function ContactPage() {
       setSubmitted(true);
       toast.success('Reservation request sent! We\'ll contact you shortly. 🙏');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Unable to send reservation request. Please try again.');
+      toast.error(err.userMessage || 'Unable to send reservation request. Please try again.');
     } finally {
       setSending(false);
     }

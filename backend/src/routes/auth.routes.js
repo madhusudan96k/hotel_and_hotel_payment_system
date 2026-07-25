@@ -3,8 +3,20 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { protect, adminOnly } = require('../middleware/auth');
+const config = require('../config/env');
 
-const signToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+const signToken = (id) => jwt.sign({ id }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
+
+// Bootstrap the very first administrator only; after setup, only admins can add users.
+const allowInitialAdminOrAdmin = async (req, res, next) => {
+  try {
+    const userCount = await User.countDocuments();
+    if (userCount === 0) return next();
+    return protect(req, res, () => adminOnly(req, res, next));
+  } catch (error) {
+    return next(error);
+  }
+};
 
 // POST /api/auth/login
 router.post('/login', async (req, res) => {
@@ -28,7 +40,7 @@ router.post('/login', async (req, res) => {
 });
 
 // POST /api/auth/register (admin only after first user)
-router.post('/register', async (req, res) => {
+router.post('/register', allowInitialAdminOrAdmin, async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
     const existingUser = await User.findOne({ email });
@@ -53,6 +65,9 @@ router.get('/me', protect, (req, res) => {
 // POST /api/auth/seed - Seed admin user
 router.post('/seed', async (req, res) => {
   try {
+    if (config.env === 'production') {
+      return res.status(403).json({ success: false, message: 'Seed endpoints are disabled in production.' });
+    }
     const count = await User.countDocuments();
     if (count > 0) return res.json({ success: false, message: 'Users already exist.' });
     const admin = await User.create({
@@ -70,7 +85,7 @@ router.post('/seed', async (req, res) => {
 // POST /api/auth/seed-defaults - Reset local default users
 router.post('/seed-defaults', async (req, res) => {
   try {
-    if (process.env.NODE_ENV === 'production') {
+    if (config.env === 'production') {
       return res.status(403).json({ success: false, message: 'Default user reset is disabled in production.' });
     }
 

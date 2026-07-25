@@ -22,7 +22,7 @@ export default function ReservationsPage() {
       const res = await api.get('/reservations');
       setRequests(res.data.data || []);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Unable to load reservation requests.');
+      toast.error(err.userMessage || 'Unable to load reservation requests.');
     } finally {
       setLoading(false);
       setRefreshing(false);

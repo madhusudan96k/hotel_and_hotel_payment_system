@@ -37,7 +37,7 @@ export default function CustomersPage() {
       setCustomers(res.data.data || []);
       setSummary(res.data.summary || {});
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Customer data failed to load');
+      toast.error(err.userMessage || 'Customer data failed to load');
     } finally {
       setLoading(false);
       setRefreshing(false);

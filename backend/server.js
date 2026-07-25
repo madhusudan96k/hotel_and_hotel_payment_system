@@ -1,11 +1,12 @@
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const connectDB = require('./src/config/db');
+const config = require('./src/config/env');
+const sanitizeRequest = require('./src/middleware/sanitizeRequest');
+const { createRateLimiter } = require('./src/middleware/rateLimit');
+const { notFound, errorHandler } = require('./src/middleware/errorHandler');
 
 // Route imports
 const authRoutes = require('./src/routes/auth.routes');
@@ -19,21 +20,16 @@ const reservationRoutes = require('./src/routes/reservation.routes');
 
 const app = express();
 
-// Application configuration is supplied through environment variables.
-const PORT = process.env.PORT || 5000;
-const isProduction = process.env.NODE_ENV === 'production';
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173,http://localhost:3000')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// Render and most reverse proxies forward the original client address once.
+app.set('trust proxy', 1);
 
 // Security, request logging, cross-origin access, and request-body parsing.
-app.use(helmet());
-app.use(morgan(isProduction ? 'combined' : 'dev'));
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(morgan(config.env === 'production' ? 'combined' : 'dev'));
 app.use(cors({
   origin(origin, callback) {
     // Requests without an Origin header (for example health checks) are allowed.
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || config.corsOrigins.includes(origin)) {
       return callback(null, true);
     }
 
@@ -43,8 +39,14 @@ app.use(cors({
   },
   credentials: true,
 }));
-app.use(express.json({ limit: '10mb' }));
+app.use(createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 500,
+  message: 'Too many requests. Please try again later.',
+}));
+app.use(express.json({ limit: config.requestBodyLimit }));
 app.use(express.urlencoded({ extended: true }));
+app.use(sanitizeRequest);
 
 // Root endpoint for browsers and deployment checks.
 app.get('/', (req, res) => {
@@ -75,36 +77,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// This runs only after every valid route above has had a chance to respond.
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Route not found' });
-});
-
-// Centralized error handler. It must be registered last and have four arguments.
-app.use((err, req, res, next) => {
-  console.error(err.stack || err);
-
-  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
-    return res.status(400).json({
-      success: false,
-      message: 'Invalid JSON request body',
-    });
-  }
-
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.status && err.message ? err.message : 'Internal Server Error',
-    ...(isProduction ? {} : { stack: err.stack }),
-  });
-});
+// These must remain after every valid route.
+app.use(notFound);
+app.use(errorHandler);
 
 // Connect to MongoDB before accepting HTTP traffic.
 const startServer = async () => {
   try {
     await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+    app.listen(config.port, () => {
+      console.log(`Server running on port ${config.port}`);
       console.log('Vrundavan Restaurant API ready');
     });
   } catch (error) {

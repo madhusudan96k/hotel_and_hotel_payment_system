@@ -129,7 +129,7 @@ export default function OrdersPage() {
       setShowCreatePanel(false);
       fetchOrders();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create order');
+      toast.error(err.userMessage || 'Failed to create order');
     } finally {
       setCreatingOrder(false);
     }

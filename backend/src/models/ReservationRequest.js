@@ -20,4 +20,6 @@ const reservationRequestSchema = new mongoose.Schema(
   }
 );
 
+reservationRequestSchema.index({ status: 1, createdAt: -1 });
+
 module.exports = mongoose.model('ReservationRequest', reservationRequestSchema);

@@ -66,7 +66,7 @@ export default function AdminMenuPage() {
       }
       setShowModal(false);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to save item');
+      toast.error(err.userMessage || 'Failed to save item');
     } finally {
       setSaving(false);
     }
@@ -100,7 +100,7 @@ export default function AdminMenuPage() {
       const menuRes = await api.get('/menu');
       setItems(menuRes.data.data || []);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Seed failed');
+      toast.error(err.userMessage || 'Seed failed');
     }
   };
 

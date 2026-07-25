@@ -36,6 +36,9 @@ const billSchema = new mongoose.Schema({
   paidAt: { type: Date },
 }, { timestamps: true });
 
+billSchema.index({ paymentStatus: 1, createdAt: -1 });
+billSchema.index({ createdAt: -1 });
+
 // Auto-generate invoice number
 billSchema.pre('save', async function (next) {
   if (this.isNew && !this.invoiceNumber) {

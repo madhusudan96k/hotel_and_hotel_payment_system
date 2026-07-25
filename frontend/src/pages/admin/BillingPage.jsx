@@ -98,7 +98,7 @@ export default function BillingPage() {
       toast.success('Bill created! QR code generated 🎉');
       setActiveTab('create');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to create bill');
+      toast.error(err.userMessage || 'Failed to create bill');
       // Use demo bill for UI demonstration
       setBill({
         _id: 'demo',

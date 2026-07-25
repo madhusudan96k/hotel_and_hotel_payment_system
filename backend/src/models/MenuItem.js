@@ -15,4 +15,6 @@ const menuItemSchema = new mongoose.Schema({
   isBestseller: { type: Boolean, default: false },
 }, { timestamps: true });
 
+menuItemSchema.index({ category: 1, isAvailable: 1, name: 1 });
+
 module.exports = mongoose.model('MenuItem', menuItemSchema);
