@@ -32,6 +32,15 @@ const menuItems = [
   { name: 'Gulab Jamun', category: 'Desserts', price: 80, description: 'Warm milk dumplings in rose cardamom syrup.', isBestseller: true },
   { name: 'Rasmalai', category: 'Desserts', price: 110, description: 'Soft chenna patties soaked in saffron milk.' },
   { name: 'Gajar Halwa', category: 'Desserts', price: 100, description: 'Carrot pudding with ghee and dry fruits.' },
+  { name: 'Veg Cheese Garlic Bread', category: 'Starters', price: 180, description: 'Toasted garlic bread topped with melted cheese and herbs.', isBestseller: true },
+  { name: 'Mushroom 65', category: 'Starters', price: 190, description: 'Crunchy mushrooms tossed in a spicy South Indian-style masala.' },
+  { name: 'Veg Biryani', category: 'North Indian', price: 240, description: 'Aromatic basmati rice with mixed vegetables and spices.' },
+  { name: 'Paneer Tawa Masala', category: 'North Indian', price: 260, description: 'Paneer cubes cooked in onion tomato masala on a tawa.' },
+  { name: 'Schezwan Fried Rice', category: 'Chinese', price: 180, description: 'Spicy fried rice tossed with vegetables and sauces.' },
+  { name: 'Aloo Paratha', category: 'Punjabi', price: 130, description: 'Stuffed whole wheat flatbread served with yogurt and pickle.' },
+  { name: 'Masala Puri', category: 'Punjabi', price: 120, description: 'Crispy puris served with spicy potato curry.' },
+  { name: 'Pineapple Juice', category: 'Beverages', price: 90, description: 'Fresh pineapple juice with a burst of sweetness.' },
+  { name: 'Dry Fruit Rabri', category: 'Desserts', price: 140, description: 'Creamy sweet dish with nuts and saffron.' },
 ];
 
 const customerBills = [

@@ -72,6 +72,8 @@ router.post('/seed/items', protect, adminOnly, async (req, res) => {
       { name: 'Veg Spring Rolls', category: 'Starters', price: 150, description: 'Crispy rolls stuffed with fresh vegetables' },
       { name: 'Hara Bhara Kebab', category: 'Starters', price: 180, description: 'Green spinach and peas patties' },
       { name: 'Stuffed Mushrooms', category: 'Starters', price: 200, description: 'Mushrooms stuffed with cheese and herbs' },
+      { name: 'Veg Cheese Garlic Bread', category: 'Starters', price: 180, description: 'Toasted garlic bread topped with melted cheese and herbs', isBestseller: true },
+      { name: 'Mushroom 65', category: 'Starters', price: 190, description: 'Crunchy mushrooms tossed in a spicy South Indian-style masala' },
       // South Indian
       { name: 'Masala Dosa', category: 'South Indian', price: 120, description: 'Crispy dosa with potato masala and chutneys', isBestseller: true },
       { name: 'Idli Sambar', category: 'South Indian', price: 90, description: 'Steamed rice cakes with sambar and chutneys' },
@@ -83,26 +85,33 @@ router.post('/seed/items', protect, adminOnly, async (req, res) => {
       { name: 'Shahi Paneer', category: 'North Indian', price: 260, description: 'Royal cottage cheese in creamy gravy' },
       { name: 'Jeera Rice', category: 'North Indian', price: 120, description: 'Fragrant cumin rice' },
       { name: 'Butter Naan', category: 'North Indian', price: 50, description: 'Soft bread baked in tandoor' },
+      { name: 'Veg Biryani', category: 'North Indian', price: 240, description: 'Aromatic basmati rice with mixed vegetables and spices' },
+      { name: 'Paneer Tawa Masala', category: 'North Indian', price: 260, description: 'Paneer cubes cooked in onion tomato masala on a tawa' },
       // Chinese
       { name: 'Veg Manchurian', category: 'Chinese', price: 180, description: 'Crispy vegetable balls in manchurian sauce', isBestseller: true },
       { name: 'Fried Rice', category: 'Chinese', price: 160, description: 'Wok-tossed rice with vegetables' },
       { name: 'Chilli Paneer', category: 'Chinese', price: 200, description: 'Spicy cottage cheese with peppers' },
       { name: 'Hakka Noodles', category: 'Chinese', price: 160, description: 'Stir-fried noodles with vegetables' },
+      { name: 'Schezwan Fried Rice', category: 'Chinese', price: 180, description: 'Spicy fried rice tossed with vegetables and sauces' },
       // Punjabi
       { name: 'Chole Bhature', category: 'Punjabi', price: 150, description: 'Spiced chickpeas with fluffy fried bread', isBestseller: true },
       { name: 'Rajma Chawal', category: 'Punjabi', price: 140, description: 'Kidney beans curry with rice' },
       { name: 'Sarson Da Saag', category: 'Punjabi', price: 180, description: 'Mustard greens with makki roti (seasonal)' },
+      { name: 'Aloo Paratha', category: 'Punjabi', price: 130, description: 'Stuffed whole wheat flatbread served with yogurt and pickle' },
+      { name: 'Masala Puri', category: 'Punjabi', price: 120, description: 'Crispy puris served with spicy potato curry' },
       // Beverages
       { name: 'Fresh Lime Soda', category: 'Beverages', price: 60, description: 'Refreshing lemon soda' },
       { name: 'Mango Lassi', category: 'Beverages', price: 80, description: 'Chilled mango yogurt drink', isBestseller: true },
       { name: 'Masala Chaas', category: 'Beverages', price: 50, description: 'Spiced buttermilk' },
       { name: 'Filter Coffee', category: 'Beverages', price: 60, description: 'South Indian filter coffee' },
       { name: 'Fresh Juice', category: 'Beverages', price: 90, description: 'Seasonal fresh fruit juice' },
+      { name: 'Pineapple Juice', category: 'Beverages', price: 90, description: 'Fresh pineapple juice with a burst of sweetness' },
       // Desserts
       { name: 'Gulab Jamun', category: 'Desserts', price: 80, description: 'Soft milk dumplings in rose syrup', isBestseller: true },
       { name: 'Rasmalai', category: 'Desserts', price: 100, description: 'Soft cheese patties in saffron milk' },
       { name: 'Kheer', category: 'Desserts', price: 90, description: 'Rice pudding with cardamom and nuts' },
       { name: 'Gajar Halwa', category: 'Desserts', price: 100, description: 'Carrot pudding with ghee and dry fruits' },
+      { name: 'Dry Fruit Rabri', category: 'Desserts', price: 140, description: 'Creamy sweet dish with nuts and saffron' },
     ];
     await MenuItem.insertMany(sampleMenu);
     res.json({ success: true, message: `${sampleMenu.length} menu items seeded.` });

@@ -99,6 +99,15 @@ const fallbackItems = [
   { _id: '12', name: 'Filter Coffee', category: 'Beverages', price: 60, description: 'South Indian filter coffee', isBestseller: false, isAvailable: true },
   { _id: '13', name: 'Gulab Jamun', category: 'Desserts', price: 80, description: 'Soft milk dumplings in rose syrup', isBestseller: true, isAvailable: true },
   { _id: '14', name: 'Rasmalai', category: 'Desserts', price: 100, description: 'Soft cheese patties in saffron milk', isBestseller: false, isAvailable: true },
+  { _id: '15', name: 'Veg Cheese Garlic Bread', category: 'Starters', price: 180, description: 'Toasted garlic bread topped with melted cheese and herbs', isBestseller: true, isAvailable: true },
+  { _id: '16', name: 'Mushroom 65', category: 'Starters', price: 190, description: 'Crunchy mushrooms tossed in a spicy masala', isBestseller: false, isAvailable: true },
+  { _id: '17', name: 'Veg Biryani', category: 'North Indian', price: 240, description: 'Aromatic basmati rice with mixed vegetables and spices', isBestseller: true, isAvailable: true },
+  { _id: '18', name: 'Paneer Tawa Masala', category: 'North Indian', price: 260, description: 'Paneer cubes cooked in onion tomato masala on a tawa', isBestseller: false, isAvailable: true },
+  { _id: '19', name: 'Schezwan Fried Rice', category: 'Chinese', price: 180, description: 'Spicy fried rice tossed with vegetables and sauces', isBestseller: false, isAvailable: true },
+  { _id: '20', name: 'Aloo Paratha', category: 'Punjabi', price: 130, description: 'Stuffed whole wheat flatbread served with yogurt and pickle', isBestseller: true, isAvailable: true },
+  { _id: '21', name: 'Masala Puri', category: 'Punjabi', price: 120, description: 'Crispy puris served with spicy potato curry', isBestseller: false, isAvailable: true },
+  { _id: '22', name: 'Pineapple Juice', category: 'Beverages', price: 90, description: 'Fresh pineapple juice with a burst of sweetness', isBestseller: false, isAvailable: true },
+  { _id: '23', name: 'Dry Fruit Rabri', category: 'Desserts', price: 140, description: 'Creamy sweet dish with nuts and saffron', isBestseller: true, isAvailable: true },
 ];
 
 // Pre-assign images so they're stable
@@ -138,7 +147,21 @@ export default function MenuPage() {
         setImgMap(newImgMap);
         setFiltered(data);
       })
-      .catch(() => setLoadError('Menu is not available right now. Please try again later.'))
+      .catch(() => {
+        const fallbackData = fallbackItems;
+        setItems(fallbackData);
+        const newImgMap = {};
+        const counters = {};
+        fallbackData.forEach(item => {
+          const arr = itemImages[item.category] || itemImages['North Indian'];
+          counters[item.category] = counters[item.category] || 0;
+          newImgMap[item._id] = item.image || arr[counters[item.category] % arr.length];
+          counters[item.category]++;
+        });
+        setImgMap(newImgMap);
+        setFiltered(fallbackData);
+        setLoadError('');
+      })
       .finally(() => setLoading(false));
   }, []);
 
